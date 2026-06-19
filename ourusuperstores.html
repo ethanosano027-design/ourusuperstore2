@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ouru Superstores Ltd – The People's Choice</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;600;700;900&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --red-dark:#741511;
+  --red:#DA261C;
+  --blue:#0C1E8B;
+  --navy:#030624;
+  --white:#FFFFFF;
+  --light:#F7F8FC;
+  --light2:#EEF0F8;
+  --border:#E2E5F0;
+  --text:#1A1D2E;
+  --text-soft:#5A607A;
+  --text-muted:#9098B4;
+}
+html{scroll-behavior:smooth}
+body{background:var(--white);color:var(--text);font-family:'Barlow',sans-serif;overflow-x:hidden}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:0.9rem 4rem;background:rgba(255,255,255,0.95);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);transition:box-shadow 0.3s}
+nav.scrolled{box-shadow:0 2px 20px rgba(12,30,139,0.08)}
+.nav-logo img{height:52px;object-fit:contain}
+.nav-links{display:flex;gap:2.2rem;list-style:none}
+.nav-links a{color:var(--text-soft);text-decoration:none;font-size:0.8rem;letter-spacing:0.13em;text-transform:uppercase;font-weight:500;transition:color 0.2s}
+.nav-links a:hover{color:var(--red)}
+.nav-cta{background:var(--red);color:var(--white);border:none;padding:0.65rem 1.6rem;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:0.9rem;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;transition:background 0.2s;text-decoration:none}
+.nav-cta:hover{background:var(--red-dark)}
+
+/* ── HERO (keeps dark — it's a full-bleed image section) ── */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden;padding:0 4rem}
+.hero-bg-img{position:absolute;inset:0;background:url('https://ourusuperstores.com/wp-content/uploads/2026/04/M_200331_N101_medium-1200x800-1.jpg') center/cover no-repeat;filter:brightness(0.28) saturate(1.2)}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(105deg,rgba(3,6,36,0.97) 42%,rgba(12,30,139,0.3) 100%)}
+.hero-accent-circle{position:absolute;right:-8%;top:50%;transform:translateY(-50%);width:60vw;height:60vw;border-radius:50%;border:1px solid rgba(218,38,28,0.12)}
+.hero-accent-circle2{position:absolute;right:5%;top:35%;width:35vw;height:35vw;border-radius:50%;border:1px solid rgba(12,30,139,0.3)}
+.hero-content{position:relative;z-index:2;max-width:820px}
+.hero-eyebrow{display:flex;align-items:center;gap:1rem;margin-bottom:1.8rem}
+.ebar{width:36px;height:1px;background:var(--red)}
+.eyebrow-txt{font-size:0.73rem;letter-spacing:0.22em;text-transform:uppercase;color:rgba(255,255,255,0.5);font-weight:500}
+.hero-tag{background:rgba(218,38,28,0.18);border:1px solid rgba(218,38,28,0.45);padding:0.28rem 0.75rem;font-size:0.68rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--red);font-weight:600}
+.hero-title{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:clamp(4.5rem,12vw,11rem);line-height:0.87;text-transform:uppercase;letter-spacing:-0.02em;margin-bottom:1.6rem}
+.hero-title .l1{display:block;color:var(--white)}
+.hero-title .l2{display:block;-webkit-text-stroke:2px var(--red);color:transparent}
+.hero-title .l3{display:block;color:var(--white);font-size:clamp(1.8rem,4vw,4rem);letter-spacing:0.04em;font-weight:400;margin-top:0.4rem}
+.hero-sub{max-width:420px;font-size:0.95rem;line-height:1.75;color:rgba(255,255,255,0.58);font-weight:300;margin-bottom:2.2rem}
+.btn-row{display:flex;gap:1rem;flex-wrap:wrap}
+.btn-primary{display:inline-flex;align-items:center;gap:0.5rem;background:var(--red);color:var(--white);border:none;padding:0.95rem 2rem;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1rem;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;transition:background 0.2s;text-decoration:none}
+.btn-primary:hover{background:var(--red-dark)}
+.btn-outline-dark{display:inline-flex;align-items:center;gap:0.5rem;background:transparent;color:var(--white);border:1px solid rgba(255,255,255,0.3);padding:0.95rem 2rem;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1rem;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;transition:border-color 0.2s;text-decoration:none}
+.btn-outline-dark:hover{border-color:var(--white)}
+.btn-outline-light{display:inline-flex;align-items:center;gap:0.5rem;background:transparent;color:var(--text);border:1px solid var(--border);padding:0.85rem 1.8rem;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:0.95rem;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;transition:all 0.2s;text-decoration:none}
+.btn-outline-light:hover{border-color:var(--red);color:var(--red)}
+.hero-stats{display:flex;gap:2.8rem;margin-top:2.8rem;padding-top:2rem;border-top:1px solid rgba(255,255,255,0.1)}
+.stat-num{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:2.4rem;color:var(--red);line-height:1}
+.stat-label{font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.38);margin-top:0.3rem}
+.scroll-hint{position:absolute;bottom:2.5rem;right:4rem;display:flex;flex-direction:column;align-items:center;gap:0.5rem;opacity:0.35}
+.scroll-bar{width:1px;height:55px;background:linear-gradient(to bottom,var(--red),transparent);animation:scrollpulse 2s ease-in-out infinite}
+@keyframes scrollpulse{0%,100%{opacity:0.3}50%{opacity:1}}
+.scroll-lbl{font-size:0.62rem;letter-spacing:0.22em;text-transform:uppercase;writing-mode:vertical-rl;color:var(--white)}
+
+/* ── TICKER ── */
+.ticker{background:var(--red);padding:0.65rem 0;overflow:hidden;white-space:nowrap}
+.ticker-inner{display:inline-flex;animation:tick 28s linear infinite}
+.ticker-item{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:0.82rem;letter-spacing:0.16em;text-transform:uppercase;padding:0 2rem;color:var(--white)}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ── SECTION COMMON ── */
+section{padding:5.5rem 4rem}
+.sec-eye{display:flex;align-items:center;gap:1rem;margin-bottom:0.9rem}
+.sec-eye span{font-size:0.7rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--red);font-weight:600}
+.eyeline{width:40px;height:1px;background:var(--red)}
+.sec-title{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:clamp(2.8rem,6vw,5.5rem);text-transform:uppercase;line-height:0.9;letter-spacing:-0.01em;margin-bottom:2.2rem;color:var(--text)}
+.sec-title .outline-dark{-webkit-text-stroke:2px rgba(12,30,139,0.25);color:transparent}
+.sec-title .outline-red{-webkit-text-stroke:2px rgba(218,38,28,0.3);color:transparent}
+
+/* ══════════════════════════════
+   CONTACT — appears first (after hero)
+══════════════════════════════ */
+.contact{background:var(--white);padding:5.5rem 4rem}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;margin-top:3rem}
+
+/* form */
+.contact-form{display:flex;flex-direction:column;gap:1.2rem}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.form-group{display:flex;flex-direction:column;gap:0.5rem}
+.form-group label{font-size:0.7rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--text-muted);font-weight:600}
+.form-group input,.form-group textarea,.form-group select{background:var(--light);border:1.5px solid var(--border);color:var(--text);padding:0.85rem 1rem;font-family:'Barlow',sans-serif;font-size:0.9rem;outline:none;transition:border-color 0.2s;resize:none;border-radius:2px}
+.form-group input:focus,.form-group textarea:focus,.form-group select:focus{border-color:var(--red);background:var(--white)}
+.form-group textarea{height:130px}
+.form-group select{cursor:pointer}
+
+/* contact detail cards */
+.contact-side{display:flex;flex-direction:column;gap:0}
+.contact-side-top{background:var(--navy);padding:2.5rem;margin-bottom:1.5rem}
+.contact-side-top h3{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:1.8rem;text-transform:uppercase;letter-spacing:0.04em;color:var(--white);margin-bottom:0.5rem}
+.contact-side-top p{font-size:0.85rem;color:rgba(255,255,255,0.5);line-height:1.6}
+.contact-items{display:flex;flex-direction:column;gap:0}
+.contact-item{display:flex;align-items:flex-start;gap:1rem;padding:1.2rem 0;border-bottom:1px solid var(--border)}
+.contact-item:last-of-type{border-bottom:none}
+.contact-icon{width:40px;height:40px;background:rgba(218,38,28,0.08);border:1.5px solid rgba(218,38,28,0.18);display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0}
+.contact-item h4{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:0.82rem;text-transform:uppercase;letter-spacing:0.12em;color:var(--text);margin-bottom:0.3rem}
+.contact-item p,.contact-item a{font-size:0.88rem;color:var(--text-soft);text-decoration:none;line-height:1.65}
+.contact-item a:hover{color:var(--red)}
+.social-row{display:flex;gap:0.7rem;margin-top:1.5rem}
+.soc-btn{width:38px;height:38px;border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:0.8rem;color:var(--text-muted);cursor:pointer;transition:all 0.2s;text-decoration:none;font-weight:600}
+.soc-btn:hover{border-color:var(--red);color:var(--red);background:rgba(218,38,28,0.05)}
+
+/* ── ABOUT ── */
+.about{background:var(--light)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;margin-top:1rem}
+.about-img-wrap{position:relative}
+.about-img-wrap img{width:100%;height:480px;object-fit:cover}
+.about-img-badge{position:absolute;bottom:-1.5rem;right:-1.5rem;background:var(--red);padding:1.5rem 2rem;text-align:center}
+.about-img-badge .big{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:3.2rem;line-height:1;color:var(--white)}
+.about-img-badge .sm{font-size:0.7rem;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.75);margin-top:0.2rem}
+.about-body p{font-size:0.95rem;line-height:1.8;color:var(--text-soft);margin-bottom:1.2rem;font-weight:400}
+.about-pills{display:flex;flex-wrap:wrap;gap:0.7rem;margin-top:1.5rem}
+.pill{background:rgba(218,38,28,0.07);border:1px solid rgba(218,38,28,0.22);padding:0.35rem 0.9rem;font-size:0.7rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--red);font-weight:600}
+.kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--border);margin-top:4rem;background:var(--white)}
+.kpi{padding:2rem 1.5rem;border-right:1px solid var(--border);text-align:center;transition:background 0.3s}
+.kpi:last-child{border-right:none}
+.kpi:hover{background:rgba(218,38,28,0.04)}
+.kpi-num{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:2.6rem;color:var(--red);line-height:1;margin-bottom:0.3rem}
+.kpi-lbl{font-size:0.7rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-muted)}
+
+/* ── PRODUCTS ── */
+.cats{background:var(--white)}
+.cat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:3rem;border:1px solid var(--border)}
+.cat-card{position:relative;overflow:hidden;cursor:pointer;aspect-ratio:4/3;border-right:1px solid var(--border)}
+.cat-card:nth-child(3n){border-right:none}
+.cat-card img{width:100%;height:100%;object-fit:cover;transition:transform 0.5s ease,filter 0.4s}
+.cat-card:hover img{transform:scale(1.07);filter:brightness(0.45)}
+.cat-card-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(3,6,36,0.9) 0%,rgba(3,6,36,0.15) 60%,transparent 100%)}
+.cat-card-body{position:absolute;bottom:0;left:0;right:0;padding:1.6rem}
+.cat-name{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:1.6rem;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:0.4rem;color:var(--white)}
+.cat-desc{font-size:0.82rem;color:rgba(255,255,255,0.6);line-height:1.5;max-height:0;overflow:hidden;transition:max-height 0.4s ease}
+.cat-card:hover .cat-desc{max-height:80px}
+.cat-link{display:inline-block;margin-top:0.7rem;font-size:0.7rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--red);opacity:0;transition:opacity 0.3s}
+.cat-card:hover .cat-link{opacity:1}
+.cat-card-badge{position:absolute;top:1rem;left:1rem;background:var(--red);padding:0.25rem 0.6rem;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:0.65rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--white)}
+
+/* ── DEALS ── */
+.deals{background:var(--light)}
+.deals-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:3rem;flex-wrap:wrap;gap:1rem}
+.deals-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem}
+.deal-card{background:var(--white);border:1.5px solid var(--border);overflow:hidden;transition:border-color 0.3s,transform 0.3s,box-shadow 0.3s;cursor:pointer}
+.deal-card:hover{border-color:rgba(218,38,28,0.35);transform:translateY(-4px);box-shadow:0 12px 32px rgba(218,38,28,0.08)}
+.deal-card.featured{border-color:var(--red)}
+.deal-img{width:100%;height:180px;object-fit:cover}
+.deal-body{padding:1.3rem}
+.deal-badge{display:inline-block;background:var(--red);color:var(--white);padding:0.2rem 0.55rem;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:0.65rem;letter-spacing:0.12em;text-transform:uppercase;margin-bottom:0.7rem}
+.deal-badge.blue{background:var(--blue)}
+.deal-name{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1.1rem;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:0.4rem;color:var(--text)}
+.deal-desc{font-size:0.8rem;color:var(--text-soft);line-height:1.5;margin-bottom:0.9rem}
+.price-row{display:flex;align-items:baseline;gap:0.6rem}
+.price-new{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:1.5rem;color:var(--red)}
+.price-old{font-size:0.85rem;color:var(--text-muted);text-decoration:line-through}
+.price-save{font-size:0.7rem;background:rgba(218,38,28,0.1);color:var(--red);padding:0.15rem 0.45rem;font-weight:700;letter-spacing:0.06em}
+
+/* ── PROMO BAND ── */
+.promo-band{background:var(--navy);padding:4.5rem 4rem;text-align:center;position:relative;overflow:hidden}
+.promo-band::before{content:'DEALS';position:absolute;font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:18rem;color:rgba(255,255,255,0.03);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;white-space:nowrap}
+.promo-big{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:clamp(2.8rem,7vw,7rem);text-transform:uppercase;letter-spacing:-0.01em;line-height:0.9;margin-bottom:1.2rem;position:relative;color:var(--white)}
+.promo-big .outline{-webkit-text-stroke:2px rgba(255,255,255,0.3);color:transparent}
+.promo-sub{font-size:1rem;color:rgba(255,255,255,0.6);margin-bottom:2rem;letter-spacing:0.06em;position:relative}
+
+/* ── SERVICES ── */
+.services{background:var(--white)}
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:3rem;border:1px solid var(--border)}
+.svc-item{padding:2.5rem 2rem;border-right:1px solid var(--border);border-bottom:1px solid var(--border);transition:background 0.3s}
+.svc-item:hover{background:rgba(12,30,139,0.04)}
+.svc-icon{font-size:2rem;margin-bottom:1.1rem}
+.svc-name{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1.2rem;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:0.6rem;color:var(--text)}
+.svc-desc{font-size:0.84rem;line-height:1.7;color:var(--text-soft)}
+
+/* ── REVIEWS ── */
+.reviews{background:var(--light)}
+.rev-rating-bar{display:flex;align-items:center;gap:2rem;margin-bottom:2.5rem;padding:2rem;background:var(--white);border:1px solid var(--border)}
+.rev-big-num{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:4.5rem;color:var(--red);line-height:1}
+.rev-stars-lbl .stars{color:var(--red);font-size:1.2rem;letter-spacing:0.06em}
+.rev-stars-lbl p{font-size:0.78rem;color:var(--text-muted);margin-top:0.3rem;letter-spacing:0.06em}
+.rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.rev-card{background:var(--white);border:1.5px solid var(--border);padding:2rem;transition:border-color 0.3s,box-shadow 0.3s}
+.rev-card:hover{border-color:rgba(218,38,28,0.3);box-shadow:0 8px 24px rgba(218,38,28,0.06)}
+.stars{color:var(--red);font-size:0.95rem;letter-spacing:0.08em;margin-bottom:1rem}
+.rev-text{font-size:0.9rem;line-height:1.75;color:var(--text-soft);font-style:italic;margin-bottom:1.2rem}
+.rev-author{display:flex;align-items:center;gap:0.8rem}
+.rev-avatar{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1rem;flex-shrink:0}
+.rev-name{font-size:0.82rem;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color:var(--text)}
+.rev-role{font-size:0.72rem;color:var(--text-muted);letter-spacing:0.06em}
+
+/* ── CSR ── */
+.csr{background:var(--white)}
+.csr-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3rem}
+.csr-card{padding:2.5rem 2rem;border:1.5px solid var(--border);text-align:center;transition:all 0.3s}
+.csr-card:hover{border-color:var(--red);box-shadow:0 8px 24px rgba(218,38,28,0.07);transform:translateY(-3px)}
+.csr-icon{font-size:2.5rem;margin-bottom:1rem}
+.csr-title{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1.15rem;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:0.6rem;color:var(--text)}
+.csr-desc{font-size:0.84rem;line-height:1.65;color:var(--text-soft)}
+
+/* ── LOCATION ── */
+.location{background:var(--light)}
+.loc-wrap{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start;margin-top:3rem}
+.loc-info{display:flex;flex-direction:column;gap:2rem}
+.loc-block{border-left:3px solid var(--red);padding-left:1.5rem}
+.loc-block h4{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1rem;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:0.5rem;color:var(--text)}
+.loc-block p{font-size:0.88rem;line-height:1.7;color:var(--text-soft)}
+.loc-block a{color:var(--red);text-decoration:none;font-size:0.88rem}
+.loc-block a:hover{text-decoration:underline}
+.loc-map{width:100%;height:480px;border:1.5px solid var(--border);overflow:hidden}
+.loc-map iframe{width:100%;height:100%;border:none}
+.counties-strip{display:flex;flex-wrap:wrap;gap:0.7rem;margin-top:1.5rem}
+.county{background:rgba(218,38,28,0.07);border:1px solid rgba(218,38,28,0.22);padding:0.3rem 0.85rem;font-size:0.7rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--red);font-weight:600}
+
+/* ── NEWSLETTER BAND ── */
+.newsletter-band{background:var(--blue);padding:3rem 4rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1.5rem}
+.newsletter-band h3{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:1.8rem;text-transform:uppercase;letter-spacing:0.04em;color:var(--white)}
+.newsletter-band p{font-size:0.85rem;color:rgba(255,255,255,0.6);margin-top:0.3rem}
+.newsletter-form{display:flex;gap:0;flex-wrap:wrap}
+.newsletter-form input{background:rgba(255,255,255,0.12);border:1.5px solid rgba(255,255,255,0.25);border-right:none;color:var(--white);padding:0.85rem 1.2rem;font-family:'Barlow',sans-serif;font-size:0.9rem;outline:none;width:280px}
+.newsletter-form input::placeholder{color:rgba(255,255,255,0.45)}
+.newsletter-form input:focus{background:rgba(255,255,255,0.18)}
+
+/* ── FOOTER ── */
+footer{background:var(--navy);padding:4rem;border-top:3px solid var(--red)}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;padding-bottom:3rem;border-bottom:1px solid rgba(255,255,255,0.08)}
+.footer-logo img{height:56px;object-fit:contain;margin-bottom:1rem}
+.footer-tagline{font-size:0.87rem;color:rgba(255,255,255,0.4);line-height:1.75;max-width:280px}
+.footer-col h4{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:0.78rem;text-transform:uppercase;letter-spacing:0.17em;color:var(--red);margin-bottom:1.2rem}
+.footer-col ul{list-style:none}
+.footer-col ul li{margin-bottom:0.65rem}
+.footer-col ul li a{color:rgba(255,255,255,0.4);text-decoration:none;font-size:0.84rem;transition:color 0.2s}
+.footer-col ul li a:hover{color:var(--white)}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:2rem;flex-wrap:wrap;gap:1rem}
+.footer-copy{font-size:0.78rem;color:rgba(255,255,255,0.28);letter-spacing:0.06em}
+.footer-social{display:flex;gap:0.7rem}
+.footer-soc{width:34px;height:34px;border:1px solid rgba(255,255,255,0.15);display:flex;align-items:center;justify-content:center;font-size:0.75rem;color:rgba(255,255,255,0.38);cursor:pointer;transition:all 0.2s;text-decoration:none;font-weight:600}
+.footer-soc:hover{border-color:var(--red);color:var(--red)}
+
+/* ── SCROLL REVEAL ── */
+.reveal{opacity:0;transform:translateY(36px);transition:opacity 0.7s ease,transform 0.7s ease}
+.reveal.show{opacity:1;transform:none}
+.rl{opacity:0;transform:translateX(-42px);transition:opacity 0.7s ease,transform 0.7s ease}
+.rl.show{opacity:1;transform:none}
+.rr{opacity:0;transform:translateX(42px);transition:opacity 0.7s ease,transform 0.7s ease}
+.rr.show{opacity:1;transform:none}
+.d1{transition-delay:0.07s}.d2{transition-delay:0.14s}.d3{transition-delay:0.21s}
+.d4{transition-delay:0.28s}.d5{transition-delay:0.35s}.d6{transition-delay:0.42s}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1024px){
+  nav{padding:0.9rem 1.8rem}
+  .nav-links,.nav-cta{display:none}
+  section,.hero,.contact,.location{padding:4rem 1.8rem}
+  footer{padding:3rem 1.8rem}
+  .hero-title{font-size:clamp(3.5rem,16vw,7rem)}
+  .about-grid,.loc-wrap,.contact-grid{grid-template-columns:1fr}
+  .about-img-badge{right:0;bottom:0}
+  .cat-grid{grid-template-columns:1fr 1fr}
+  .deals-grid{grid-template-columns:1fr 1fr}
+  .svc-grid{grid-template-columns:1fr 1fr}
+  .rev-grid{grid-template-columns:1fr}
+  .kpi-row{grid-template-columns:1fr 1fr}
+  .kpi{border-right:none;border-bottom:1px solid var(--border)}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .newsletter-band{flex-direction:column;align-items:flex-start;padding:2.5rem 1.8rem}
+}
+@media(max-width:600px){
+  .cat-grid,.deals-grid,.svc-grid,.csr-grid{grid-template-columns:1fr}
+  .hero-stats{flex-direction:column;gap:1.2rem}
+  .form-row{grid-template-columns:1fr}
+  .promo-big{font-size:2.5rem}
+  .newsletter-form input{width:100%}
+  .newsletter-form{width:100%}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ NAV ═══ -->
+<nav id="main-nav">
+  <a href="#home" class="nav-logo">
+    <img src="https://ourusuperstores.com/wp-content/uploads/2025/01/cropped-Company-Logo-Background-Removed-270x270.png" alt="Ouru Superstores Ltd">
+  </a>
+  <ul class="nav-links">
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#products">Products</a></li>
+    <li><a href="#deals">Deals</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#location">Location</a></li>
+  </ul>
+  <a href="tel:0111161500" class="nav-cta">📞 0111 161 500</a>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero" id="home">
+  <div class="hero-bg-img"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-accent-circle"></div>
+  <div class="hero-accent-circle2"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">
+      <div class="ebar"></div>
+      <span class="eyebrow-txt">Western &amp; South Rift Kenya's Leading Distributor</span>
+      <span class="hero-tag">Est. 1991 · 25+ Years</span>
+    </div>
+    <h1 class="hero-title">
+      <span class="l1">OURU</span>
+      <span class="l2">SUPERSTORES</span>
+      <span class="l3">The People's Choice</span>
+    </h1>
+    <p class="hero-sub">Leading distributor of Fast-Moving Consumer Goods &amp; Industrial Hardware across Western and South Rift Kenya. Budget-friendly prices, prompt delivery, unmatched reach.</p>
+    <div class="btn-row">
+      <a href="#products" class="btn-primary">Explore Products →</a>
+      <a href="#contact" class="btn-outline-dark">Get In Touch</a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-num">7+</div><div class="stat-label">Counties Served</div></div>
+      <div><div class="stat-num">1M+</div><div class="stat-label">Customers Reached</div></div>
+      <div><div class="stat-num">2,500+</div><div class="stat-label">Retail Outlets</div></div>
+      <div><div class="stat-num">60%</div><div class="stat-label">Regional Market Share</div></div>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <div class="scroll-bar"></div>
+    <span class="scroll-lbl">Scroll</span>
+  </div>
+</section>
+
+<!-- ═══ TICKER ═══ -->
+<div class="ticker">
+  <div class="ticker-inner">
+    <span class="ticker-item">FMCG Distribution</span><span class="ticker-item">✦</span>
+    <span class="ticker-item">Hardware &amp; Construction</span><span class="ticker-item">✦</span>
+    <span class="ticker-item">Essential Food Stuff</span><span class="ticker-item">✦</span>
+    <span class="ticker-item">Home Care Products</span><span class="ticker-item">✦</span>
+    <span class="ticker-item">Personal Care</span><span class="ticker-item">✦</span>
+    <span class="ticker-item">Budget-Friendly Prices</span><span class="ticker-item">✦</span>
+    <span class="ticker-item">Prompt Delivery</span><span class="ticker-item">✦</span>
+    <span class="ticker-item">The People's Choice</span><span class="ticker-item">✦</span>
+    <span class="ticker-item">FMCG Distribution</span><span class="ticker-item">✦</span>
+    <span class="ticker-item">Hardware &amp; Construction</span><span class="ticker-item">✦</span>
+    <span class="ticker-item">Essential Food Stuff</span><span class="ticker-item">✦</span>
+    <span class="ticker-item">Home Care Products</span><span class="ticker-item">✦</span>
+    <span class="ticker-item">Personal Care</span><span class="ticker-item">✦</span>
+    <span class="ticker-item">Budget-Friendly Prices</span><span class="ticker-item">✦</span>
+    <span class="ticker-item">Prompt Delivery</span><span class="ticker-item">✦</span>
+    <span class="ticker-item">The People's Choice</span><span class="ticker-item">✦</span>
+  </div>
+</div>
+
+<!-- ═══ CONTACT — FIRST SECTION ═══ -->
+<section class="contact" id="contact">
+  <div class="sec-eye reveal">
+    <div class="eyeline"></div>
+    <span>Reach Out To Us</span>
+  </div>
+  <h2 class="sec-title reveal d1">GET IN<br><span class="outline-red">TOUCH</span></h2>
+  <div class="contact-grid">
+    <!-- FORM -->
+    <form class="contact-form reveal" onsubmit="handleSubmit(event)">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" placeholder="Your full name" required>
+        </div>
+        <div class="form-group">
+          <label>Phone / WhatsApp</label>
+          <input type="tel" placeholder="+254 7XX XXX XXX">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" placeholder="you@email.com">
+      </div>
+      <div class="form-group">
+        <label>Enquiry Type</label>
+        <select>
+          <option>Wholesale / Bulk Order</option>
+          <option>Supplier Partnership</option>
+          <option>Hardware Pricing</option>
+          <option>FMCG Distribution</option>
+          <option>General Enquiry</option>
+          <option>Careers</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Message</label>
+        <textarea placeholder="Tell us what you need — product type, quantities, delivery location..."></textarea>
+      </div>
+      <button type="submit" class="btn-primary" style="width:100%;justify-content:center;font-size:1.05rem">Send Enquiry →</button>
+    </form>
+
+    <!-- DETAILS PANEL -->
+    <div class="contact-side rr">
+      <div class="contact-side-top">
+        <h3>Ouru Superstores Ltd</h3>
+        <p>Open 7 days a week · Always here for you</p>
+      </div>
+      <div class="contact-items">
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div>
+            <h4>Head Office</h4>
+            <p>2nd Floor, Ouru Complex Building<br>Along Kisii-Kisumu Highway<br>P.O. Box 1704-40200, Kisii, Kenya</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div>
+            <h4>Hotline</h4>
+            <a href="tel:0111161500">0111 161 500</a><br>
+            <a href="tel:0733463242" style="color:var(--text-soft)">Alt: 0733 463 242</a>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">💬</div>
+          <div>
+            <h4>WhatsApp</h4>
+            <a href="https://wa.me/254713283257" target="_blank">0713 283 257</a>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">✉️</div>
+          <div>
+            <h4>Email</h4>
+            <a href="mailto:info@ourusuperstores.com">info@ourusuperstores.com</a><br>
+            <a href="mailto:ken@ourusuperstores.com" style="color:var(--text-soft)">ken@ourusuperstores.com</a>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">🌐</div>
+          <div>
+            <h4>Website</h4>
+            <a href="https://ourusuperstores.com" target="_blank">ourusuperstores.com</a>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top:1.5rem">
+        <p style="font-size:0.7rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--text-muted);font-weight:600;margin-bottom:0.8rem">Follow Us</p>
+        <div class="social-row">
+          <a href="https://www.facebook.com/ourusuperstores/" target="_blank" class="soc-btn">f</a>
+          <a href="https://twitter.com/ourusuperstores" target="_blank" class="soc-btn">𝕏</a>
+          <a href="https://instagram.com/ourusuperstores" target="_blank" class="soc-btn">ig</a>
+          <a href="https://tiktok.com/@ourusuperstores" target="_blank" class="soc-btn">tt</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ABOUT ═══ -->
+<section class="about" id="about">
+  <div class="sec-eye reveal"><div class="eyeline"></div><span>Our Story — Since 1991</span></div>
+  <div class="about-grid">
+    <div class="about-img-wrap rl">
+      <img src="https://ourusuperstores.com/wp-content/uploads/2026/05/IMG-20241022-WA0218.jpg" alt="Ouru Superstores Operations" loading="lazy">
+      <div class="about-img-badge">
+        <div class="big">25+</div>
+        <div class="sm">Years of Excellence</div>
+      </div>
+    </div>
+    <div class="rr">
+      <h2 class="sec-title">WE ARE<br><span class="outline-dark">OURU</span></h2>
+      <div class="about-body">
+        <p>Ouru Superstores Ltd is the leading distributor specializing in end-to-end supply chain management of Fast-Moving Consumer Goods (FMCG) and Industrial Hardware from leading manufacturers — covering the Western and South Rift regions of Kenya.</p>
+        <p>Founded in 1991 as Uhuru Discount Centre in Bosongo, we rebranded to Ouru Superstores Ltd on April 8, 2004. Under CEO Mr. Kennedy Nyakundi Mogaka, we serve over a million customers across 7+ counties through 2,500+ retail outlets.</p>
+        <p>We bridge the gap between local manufacturers and the local customer — ensuring essential products from household staples to construction materials are always within reach, at the best possible price.</p>
+      </div>
+      <div class="about-pills">
+        <span class="pill">FMCG Distribution</span>
+        <span class="pill">Industrial Hardware</span>
+        <span class="pill">Ouru Realtors Ltd</span>
+        <span class="pill">60% Market Share</span>
+        <span class="pill">450+ Staff</span>
+      </div>
+    </div>
+  </div>
+  <div class="kpi-row">
+    <div class="kpi reveal d1"><div class="kpi-num">60%+</div><div class="kpi-lbl">Regional Market Share</div></div>
+    <div class="kpi reveal d2"><div class="kpi-num">450+</div><div class="kpi-lbl">Dedicated Staff</div></div>
+    <div class="kpi reveal d3"><div class="kpi-num">2,500+</div><div class="kpi-lbl">Retail Outlets</div></div>
+    <div class="kpi reveal d4"><div class="kpi-num">80%</div><div class="kpi-lbl">Target Share by 2030</div></div>
+  </div>
+</section>
+
+<!-- ═══ PRODUCTS ═══ -->
+<section class="cats" id="products">
+  <div class="sec-eye reveal"><div class="eyeline"></div><span>Our Product Portfolio</span></div>
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1rem">
+    <h2 class="sec-title reveal d1">WHAT<br><span class="outline-dark">WE STOCK</span></h2>
+    <a href="https://ourusuperstores.com/brands" target="_blank" class="btn-outline-light reveal" style="margin-bottom:2.2rem">View All Brands →</a>
+  </div>
+  <div class="cat-grid">
+    <div class="cat-card reveal d1">
+      <img src="https://ourusuperstores.com/wp-content/uploads/2026/04/M_200331_N101_medium-1200x800-1.jpg" alt="Hardware & Construction" loading="lazy">
+      <div class="cat-card-overlay"></div>
+      <div class="cat-card-badge">Top Category</div>
+      <div class="cat-card-body">
+        <div class="cat-name">Hardware &amp; Construction</div>
+        <p class="cat-desc">Roofing sheets, iron bars, cement, tiles — full construction range for residential, commercial, and industrial projects.</p>
+        <span class="cat-link">Browse →</span>
+      </div>
+    </div>
+    <div class="cat-card reveal d2">
+      <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?w=800&q=80" alt="Essential Food Stuff" loading="lazy">
+      <div class="cat-card-overlay"></div>
+      <div class="cat-card-body">
+        <div class="cat-name">Essential Food Stuff</div>
+        <p class="cat-desc">Bulk procurement of staple foods — flour, cooking oil, rice, sugar, and beverages from leading manufacturers.</p>
+        <span class="cat-link">Browse →</span>
+      </div>
+    </div>
+    <div class="cat-card reveal d3">
+      <img src="https://images.unsplash.com/photo-1556909172-54557c7e4fb7?w=800&q=80" alt="Home Care" loading="lazy">
+      <div class="cat-card-overlay"></div>
+      <div class="cat-card-body">
+        <div class="cat-name">Home Care</div>
+        <p class="cat-desc">Detergents, disinfectants, and cleaning solutions for households and professional environments.</p>
+        <span class="cat-link">Browse →</span>
+      </div>
+    </div>
+    <div class="cat-card reveal d4">
+      <img src="https://images.unsplash.com/photo-1571781926291-c477ebfd024b?w=800&q=80" alt="Personal Care" loading="lazy">
+      <div class="cat-card-overlay"></div>
+      <div class="cat-card-body">
+        <div class="cat-name">Personal Care</div>
+        <p class="cat-desc">Skincare, hair care, and hygiene products from brands known for quality and consumer trust.</p>
+        <span class="cat-link">Browse →</span>
+      </div>
+    </div>
+    <div class="cat-card reveal d5" style="grid-column:span 2">
+      <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1200&q=80" alt="Warehousing" loading="lazy">
+      <div class="cat-card-overlay"></div>
+      <div class="cat-card-badge">Core Service</div>
+      <div class="cat-card-body">
+        <div class="cat-name">Warehousing &amp; Distribution Network</div>
+        <p class="cat-desc">2nd Floor, Ouru Complex Building — our central hub managing high-frequency distribution with maximum efficiency across 7+ counties along the Kisii-Kisumu Highway.</p>
+        <span class="cat-link">Learn More →</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ DEALS ═══ -->
+<section class="deals" id="deals">
+  <div class="sec-eye reveal"><div class="eyeline"></div><span>Best Value — Bulk &amp; Wholesale Pricing</span></div>
+  <div class="deals-header">
+    <h2 class="sec-title reveal d1">BEST<br><span class="outline-red">DEALS</span></h2>
+    <a href="https://ourusuperstores.com" target="_blank" class="btn-outline-light reveal">All Offers →</a>
+  </div>
+  <div class="deals-grid">
+    <div class="deal-card featured reveal d1">
+      <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=600&q=80" alt="Roofing Sheets" class="deal-img">
+      <div class="deal-body">
+        <span class="deal-badge">🔥 Hot Deal</span>
+        <div class="deal-name">Box Profile Roofing Sheets</div>
+        <p class="deal-desc">Gauge 30 · 2.5m–3.5m · Blue, Red, Green. Free delivery within Kisii County on bulk orders.</p>
+        <div class="price-row"><span class="price-new">Call for Price</span><span class="price-save">BULK DISC.</span></div>
+      </div>
+    </div>
+    <div class="deal-card reveal d2">
+      <img src="https://images.unsplash.com/photo-1589927986089-35812388d1f4?w=600&q=80" alt="Cooking Oil" class="deal-img">
+      <div class="deal-body">
+        <span class="deal-badge blue">FMCG</span>
+        <div class="deal-name">Cooking Oil — 20L Jerrican</div>
+        <p class="deal-desc">Premium quality cooking oil in bulk. Best wholesale price for retailers in Western Kenya.</p>
+        <div class="price-row"><span class="price-new">Wholesale Rate</span><span class="price-save">SAVE MORE</span></div>
+      </div>
+    </div>
+    <div class="deal-card reveal d3">
+      <img src="https://images.unsplash.com/photo-1583947215259-38e31be8751f?w=600&q=80" alt="Personal Care Bundle" class="deal-img">
+      <div class="deal-body">
+        <span class="deal-badge">Personal Care</span>
+        <div class="deal-name">Personal Care Bundle Pack</div>
+        <p class="deal-desc">Shampoo, lotion, soap — top regional brands at distributor price. Min order 12 units per SKU.</p>
+        <div class="price-row"><span class="price-new">Distributor Price</span><span class="price-save">-15%</span></div>
+      </div>
+    </div>
+    <div class="deal-card reveal d4">
+      <img src="https://images.unsplash.com/photo-1563453392212-326f5e854473?w=600&q=80" alt="Construction Materials" class="deal-img">
+      <div class="deal-body">
+        <span class="deal-badge blue">Hardware</span>
+        <div class="deal-name">Construction Materials Pack</div>
+        <p class="deal-desc">Nails, iron bars, binding wire — one order. Sourced from certified manufacturers with after-sale support.</p>
+        <div class="price-row"><span class="price-new">Volume Pricing</span><span class="price-save">ENQUIRE</span></div>
+      </div>
+    </div>
+  </div>
+  <div style="text-align:center;margin-top:2.5rem;padding:1.5rem;background:var(--white);border:1px solid var(--border)" class="reveal">
+    <p style="font-size:0.9rem;color:var(--text-soft)">Call <strong style="color:var(--text)">0111 161 500</strong> or WhatsApp <strong style="color:var(--text)">0713 283 257</strong> to get current wholesale pricing</p>
+  </div>
+</section>
+
+<!-- ═══ PROMO BAND ═══ -->
+<div class="promo-band">
+  <div class="promo-big reveal">GET <span class="outline">WHOLESALE</span> PRICES<br>DIRECT FROM <span class="outline">THE SOURCE</span></div>
+  <p class="promo-sub reveal d1">Over 2,500 retailers trust Ouru for consistent supply and competitive pricing across 7+ counties.</p>
+  <a href="tel:0111161500" class="btn-primary reveal d2" style="display:inline-flex">📞 Call 0111 161 500</a>
+</div>
+
+<!-- ═══ SERVICES ═══ -->
+<section class="services" id="services">
+  <div class="sec-eye reveal"><div class="eyeline"></div><span>What We Offer Beyond Products</span></div>
+  <h2 class="sec-title reveal d1">OUR<br><span class="outline-dark">SERVICES</span></h2>
+  <div class="svc-grid">
+    <div class="svc-item reveal d1"><div class="svc-icon">🏭</div><div class="svc-name">Warehousing &amp; Inventory</div><p class="svc-desc">Optimized processes with accurate tracking, timely replenishment, and organized storage — minimizing stock-outs across our network.</p></div>
+    <div class="svc-item reveal d2"><div class="svc-icon">🗺️</div><div class="svc-name">Route Optimization</div><p class="svc-desc">We optimize delivery routes to minimize transportation time and costs — enhancing operational efficiency in even complex logistics scenarios.</p></div>
+    <div class="svc-item reveal d3"><div class="svc-icon">🚛</div><div class="svc-name">Transportation &amp; Logistics</div><p class="svc-desc">Well-established network handling prompt, safe delivery to retailers, wholesalers, or end consumers throughout the region.</p></div>
+    <div class="svc-item reveal d4"><div class="svc-icon">📊</div><div class="svc-name">Sales &amp; Marketing Support</div><p class="svc-desc">Our experienced team provides tailored strategies to enhance product visibility, increase sales, and expand market reach for partner brands.</p></div>
+    <div class="svc-item reveal d5"><div class="svc-icon">📦</div><div class="svc-name">Order Fulfillment</div><p class="svc-desc">Accurate, on-time order fulfillment contributing to a consistently positive customer experience across every touchpoint.</p></div>
+    <div class="svc-item reveal d6"><div class="svc-icon">📈</div><div class="svc-name">Market Insights</div><p class="svc-desc">Valuable analysis helping you adapt to changing market dynamics and identify growth opportunities in the regional market.</p></div>
+  </div>
+</section>
+
+<!-- ═══ REVIEWS ═══ -->
+<section class="reviews" id="reviews">
+  <div class="sec-eye reveal"><div class="eyeline"></div><span>What Customers Say</span></div>
+  <h2 class="sec-title reveal d1">CUSTOMER<br><span class="outline-red">REVIEWS</span></h2>
+  <div class="rev-rating-bar reveal d2">
+    <div class="rev-big-num">4.7</div>
+    <div class="rev-stars-lbl">
+      <div class="stars">★★★★★</div>
+      <p>Based on community feedback · <a href="https://www.facebook.com/ourusuperstores/" target="_blank" style="color:var(--red);text-decoration:none">10,777 Facebook Followers</a></p>
+    </div>
+  </div>
+  <div class="rev-grid">
+    <div class="rev-card reveal d1">
+      <div class="stars">★★★★★</div>
+      <p class="rev-text">"Ouru is my go-to supplier for restocking. The prices are consistently the best in the region and deliveries are always on time. Loyal customer for over 8 years."</p>
+      <div class="rev-author">
+        <div class="rev-avatar" style="background:rgba(218,38,28,0.1);color:var(--red)">JM</div>
+        <div><div class="rev-name">Jane M.</div><div class="rev-role">Retailer · Kisii Town</div></div>
+      </div>
+    </div>
+    <div class="rev-card reveal d2">
+      <div class="stars">★★★★★</div>
+      <p class="rev-text">"Best wholesale hardware supplier in South Rift. I built my entire house with materials sourced from Ouru — quality is top notch and staff are very knowledgeable."</p>
+      <div class="rev-author">
+        <div class="rev-avatar" style="background:rgba(12,30,139,0.1);color:var(--blue)">PO</div>
+        <div><div class="rev-name">Peter O.</div><div class="rev-role">Contractor · Nyamira</div></div>
+      </div>
+    </div>
+    <div class="rev-card reveal d3">
+      <div class="stars">★★★★☆</div>
+      <p class="rev-text">"Wide range of products and great service. The FMCG section is always well-stocked. Would love more payment flexibility for small retailers but overall excellent!"</p>
+      <div class="rev-author">
+        <div class="rev-avatar" style="background:rgba(218,38,28,0.1);color:var(--red)">AM</div>
+        <div><div class="rev-name">Agnes M.</div><div class="rev-role">Kiosk Owner · Migori</div></div>
+      </div>
+    </div>
+    <div class="rev-card reveal d4">
+      <div class="stars">★★★★★</div>
+      <p class="rev-text">"As a distributor, I rely on Ouru's network to reach remote areas. Their route planning and delivery reliability is unmatched in Western Kenya. Highly recommended!"</p>
+      <div class="rev-author">
+        <div class="rev-avatar" style="background:rgba(12,30,139,0.1);color:var(--blue)">BK</div>
+        <div><div class="rev-name">Brian K.</div><div class="rev-role">Sub-Distributor · Bomet</div></div>
+      </div>
+    </div>
+    <div class="rev-card reveal d5">
+      <div class="stars">★★★★★</div>
+      <p class="rev-text">"Their CSR work in the community is commendable. They support local schools and farmers — it shows they genuinely care about the people of this region."</p>
+      <div class="rev-author">
+        <div class="rev-avatar" style="background:rgba(218,38,28,0.1);color:var(--red)">SW</div>
+        <div><div class="rev-name">Susan W.</div><div class="rev-role">Teacher · Homabay</div></div>
+      </div>
+    </div>
+    <div class="rev-card reveal d6">
+      <div class="stars">★★★★☆</div>
+      <p class="rev-text">"The personal care and home care section has really grown. You find all major brands here at prices you can't beat. Customer service team is responsive and helpful."</p>
+      <div class="rev-author">
+        <div class="rev-avatar" style="background:rgba(12,30,139,0.1);color:var(--blue)">DM</div>
+        <div><div class="rev-name">David M.</div><div class="rev-role">Wholesale Buyer · Kericho</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CSR ═══ -->
+<section class="csr" id="csr">
+  <div class="sec-eye reveal"><div class="eyeline"></div><span>Corporate Social Responsibility</span></div>
+  <h2 class="sec-title reveal d1">GIVING<br><span class="outline-dark">BACK</span></h2>
+  <div class="csr-grid">
+    <div class="csr-card reveal d1">
+      <div class="csr-icon">🎓</div>
+      <div class="csr-title">Education Support</div>
+      <p class="csr-desc">Supporting high-performing students from needy backgrounds — investing in the next generation of Kenyan greatness.</p>
+    </div>
+    <div class="csr-card reveal d2">
+      <div class="csr-icon">🌱</div>
+      <div class="csr-title">Agricultural Growth</div>
+      <p class="csr-desc">Supporting agricultural growth through distribution of quality seeds and fertilizer — empowering farmers across the region.</p>
+    </div>
+    <div class="csr-card reveal d3">
+      <div class="csr-icon">🏠</div>
+      <div class="csr-title">Orphanage Support</div>
+      <p class="csr-desc">Contributing to orphanage homes in our operating regions — fulfilling our commitment to good corporate citizenship.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ LOCATION ═══ -->
+<section class="location" id="location">
+  <div class="sec-eye reveal"><div class="eyeline"></div><span>Find Us — Ouru Complex Building</span></div>
+  <h2 class="sec-title reveal d1">WHERE<br><span class="outline-dark">WE ARE</span></h2>
+  <div class="loc-wrap">
+    <div class="loc-info">
+      <div class="loc-block rl">
+        <h4>📍 Head Office</h4>
+        <p>2nd Floor, Ouru Complex Building<br>Along Kisii-Kisumu Highway<br>P.O. Box 1704, 40200, Kisii, Kenya</p>
+      </div>
+      <div class="loc-block rl d1">
+        <h4>📞 Phone &amp; WhatsApp</h4>
+        <p><a href="tel:0111161500">Hotline: 0111 161 500</a><br><a href="https://wa.me/254713283257">WhatsApp: 0713 283 257</a><br><a href="tel:0733463242">Alt: 0733 463 242</a></p>
+      </div>
+      <div class="loc-block rl d2">
+        <h4>✉️ Email</h4>
+        <p><a href="mailto:info@ourusuperstores.com">info@ourusuperstores.com</a><br><a href="mailto:ken@ourusuperstores.com">ken@ourusuperstores.com</a></p>
+      </div>
+      <div class="loc-block rl d3">
+        <h4>🕐 Operating Hours</h4>
+        <p>Monday – Sunday: Open All Day<br>We are here for you every day of the week.</p>
+      </div>
+      <div class="rl d4">
+        <p style="font-size:0.7rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--red);font-weight:600;margin-bottom:0.8rem">Counties We Serve</p>
+        <div class="counties-strip">
+          <span class="county">Kisii</span><span class="county">Nyamira</span><span class="county">Migori</span>
+          <span class="county">Homabay</span><span class="county">Transmara</span><span class="county">Kericho</span><span class="county">Bomet</span>
+        </div>
+      </div>
+      <a href="https://www.google.com/maps/search/Ouru+Superstores+Kisii+Kenya" target="_blank" class="btn-primary reveal" style="width:fit-content">📍 Open in Google Maps →</a>
+    </div>
+    <div class="loc-map rr">
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3988.8765!2d34.7659!3d-0.6817!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x182a7d3b00000000%3A0x0!2sKisii%2C+Kenya!5e0!3m2!1sen!2ske!4v1" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Ouru Superstores - Kisii Kenya"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ NEWSLETTER ═══ -->
+<div class="newsletter-band">
+  <div>
+    <h3>Stay in the Loop</h3>
+    <p>Get latest deals, product launches, and news from Ouru Superstores</p>
+  </div>
+  <form class="newsletter-form" onsubmit="handleNewsletter(event)">
+    <input type="email" placeholder="Your email address" required>
+    <button type="submit" class="btn-primary">Subscribe</button>
+  </form>
+</div>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo">
+        <img src="https://ourusuperstores.com/wp-content/uploads/2025/01/cropped-Company-Logo-Background-Removed-270x270.png" alt="Ouru Superstores Ltd">
+      </div>
+      <p class="footer-tagline">The People's Choice — Kenya's leading distributor of FMCG and Industrial Hardware across Western and South Rift since 1991.</p>
+      <div class="footer-social" style="margin-top:1.2rem">
+        <a href="https://www.facebook.com/ourusuperstores/" target="_blank" class="footer-soc">f</a>
+        <a href="#" class="footer-soc">𝕏</a>
+        <a href="#" class="footer-soc">ig</a>
+        <a href="#" class="footer-soc">tt</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="https://ourusuperstores.com/company-profile" target="_blank">Company Profile</a></li>
+        <li><a href="https://ourusuperstores.com/leadership" target="_blank">Our Leadership</a></li>
+        <li><a href="https://ourusuperstores.com/working-at-ouru" target="_blank">Careers</a></li>
+        <li><a href="https://ourusuperstores.com/news" target="_blank">News</a></li>
+        <li><a href="#">Ouru Realtors Ltd</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Products</h4>
+      <ul>
+        <li><a href="https://ourusuperstores.com/hardware/" target="_blank">Hardware &amp; Construction</a></li>
+        <li><a href="https://ourusuperstores.com/brands" target="_blank">Essential Food Stuff</a></li>
+        <li><a href="https://ourusuperstores.com/brands" target="_blank">Home Care</a></li>
+        <li><a href="https://ourusuperstores.com/brands" target="_blank">Personal Care</a></li>
+        <li><a href="https://ourusuperstores.com/suppliers" target="_blank">Our Suppliers</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:0111161500">📞 0111 161 500</a></li>
+        <li><a href="https://wa.me/254713283257" target="_blank">💬 0713 283 257</a></li>
+        <li><a href="mailto:info@ourusuperstores.com">✉️ info@ourusuperstores.com</a></li>
+        <li><a href="https://ourusuperstores.com" target="_blank">🌐 ourusuperstores.com</a></li>
+        <li><a href="https://www.google.com/maps/search/Ouru+Superstores+Kisii" target="_blank">📍 Kisii, Kenya</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2026 Ouru Superstores Limited · All Rights Reserved · Ouru Complex Building, Kisii-Kisumu Highway, Kenya</p>
+    <div style="display:flex;gap:1.5rem">
+      <a href="#" style="font-size:0.75rem;color:rgba(255,255,255,0.25);text-decoration:none">Privacy Policy</a>
+      <a href="#" style="font-size:0.75rem;color:rgba(255,255,255,0.25);text-decoration:none">Terms &amp; Conditions</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* Scroll reveal */
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('show'); });
+},{threshold:0.1});
+document.querySelectorAll('.reveal,.rl,.rr').forEach(el => io.observe(el));
+
+/* Nav scroll shadow */
+const nav = document.getElementById('main-nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+/* Form handlers */
+function handleSubmit(e){
+  e.preventDefault();
+  const btn = e.target.querySelector('button[type="submit"]');
+  const orig = btn.textContent;
+  btn.textContent = '✓ Sent! We\'ll be in touch soon.';
+  btn.style.background = '#1a7a2e';
+  setTimeout(() => { btn.textContent = orig; btn.style.background = ''; e.target.reset(); }, 4000);
+}
+function handleNewsletter(e){
+  e.preventDefault();
+  const btn = e.target.querySelector('button');
+  btn.textContent = '✓ Subscribed!';
+  btn.style.background = '#1a7a2e';
+  setTimeout(() => { btn.textContent = 'Subscribe'; btn.style.background = ''; e.target.reset(); }, 3000);
+}
+</script>
+</body>
+</html>
